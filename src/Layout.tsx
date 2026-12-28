@@ -24,7 +24,7 @@ export default function Layout() {
       </div>
       <header className="site-header">
         <Link className="brand" to="/" aria-label="Integrity Glass home" onClick={closeMenu}>
-          <img className="brand-logo" src="/IntegrityGlass_Header.webp" width="1510" height="390" alt="Integrity Glass" />
+          <img className="brand-logo" src="/IntegrityGlass_Header.webp" width="920" height="238" alt="Integrity Glass" />
         </Link>
         <button className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen(!menuOpen)}>
           {menuOpen ? <X size={23} /> : <Menu size={23} />}
@@ -46,6 +46,16 @@ export default function Layout() {
           <Link className="footer-wordmark" to="/">Integrity <b>Glass</b></Link>
           <p>Where a handshake still means something.</p>
           <a href={business.phoneLink}>{business.phone}</a>
+          <a href={`mailto:${business.email}`}>{business.email}</a>
+          <p>Serving Middle Georgia — call to confirm coverage and availability for your ZIP code.</p>
+          <nav className="footer-nav" aria-label="Footer">
+            <Link to="/services">Services</Link>
+            <Link to="/adas-calibration">ADAS calibration</Link>
+            <Link to="/pricing">Pricing</Link>
+            <Link to="/promise">Our promise</Link>
+            <Link to="/faq">FAQ</Link>
+            <Link to="/contact">Contact</Link>
+          </nav>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Integrity Glass</span>
