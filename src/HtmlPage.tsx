@@ -131,7 +131,7 @@ export default function HtmlPage({ html }: { html: string }) {
     if (form.hasAttribute('data-quick-quote')) {
       event.preventDefault()
       const formData = new FormData(form)
-      navigate('/contact', {
+      navigate('/contact/', {
         state: {
           quickQuote: {
             vehicle: String(formData.get('vehicle') ?? ''),

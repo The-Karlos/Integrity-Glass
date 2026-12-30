@@ -2,7 +2,7 @@ import { mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import QRCode from 'qrcode'
 
-const targetUrl = 'https://integrityglassservices.com'
+const targetUrl = 'https://integrityglassservices.com/'
 const publicDirectory = new URL('../public/', import.meta.url)
 const outputPath = fileURLToPath(new URL('integrityglass-qr.png', publicDirectory))
 

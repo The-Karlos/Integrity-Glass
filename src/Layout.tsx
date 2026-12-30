@@ -4,11 +4,11 @@ import { Link, NavLink, Outlet } from 'react-router-dom'
 import { business } from './data'
 
 const navigation = [
-  { to: '/services', label: 'Services' },
-  { to: '/adas-calibration', label: 'ADAS' },
-  { to: '/pricing', label: 'Pricing' },
-  { to: '/promise', label: 'Our promise' },
-  { to: '/faq', label: 'FAQ' },
+  { to: '/services/', label: 'Services' },
+  { to: '/adas-calibration/', label: 'ADAS' },
+  { to: '/pricing/', label: 'Pricing' },
+  { to: '/promise/', label: 'Our promise' },
+  { to: '/faq/', label: 'FAQ' },
 ]
 
 export default function Layout() {
@@ -35,7 +35,7 @@ export default function Layout() {
               {item.label}
             </NavLink>
           ))}
-          <NavLink className="nav-quote" to="/contact" onClick={closeMenu}>Request a quote <ArrowRight size={15} aria-hidden="true" /></NavLink>
+          <NavLink className="nav-quote" to="/contact/" onClick={closeMenu}>Request a quote <ArrowRight size={15} aria-hidden="true" /></NavLink>
         </nav>
       </header>
 
@@ -49,12 +49,12 @@ export default function Layout() {
           <a href={`mailto:${business.email}`}>{business.email}</a>
           <p>Serving Middle Georgia — call to confirm coverage and availability for your ZIP code.</p>
           <nav className="footer-nav" aria-label="Footer">
-            <Link to="/services">Services</Link>
-            <Link to="/adas-calibration">ADAS calibration</Link>
-            <Link to="/pricing">Pricing</Link>
-            <Link to="/promise">Our promise</Link>
-            <Link to="/faq">FAQ</Link>
-            <Link to="/contact">Contact</Link>
+            <Link to="/services/">Services</Link>
+            <Link to="/adas-calibration/">ADAS calibration</Link>
+            <Link to="/pricing/">Pricing</Link>
+            <Link to="/promise/">Our promise</Link>
+            <Link to="/faq/">FAQ</Link>
+            <Link to="/contact/">Contact</Link>
           </nav>
         </div>
         <div className="footer-bottom">

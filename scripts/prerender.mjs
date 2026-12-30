@@ -53,6 +53,19 @@ try {
     await writeFile(destination, html)
     console.log(`Prerendered ${route} (${Math.round(markup.length / 1024)} KB of markup)`)
   }
+
+  // Prerender the branded 404 fallback written by prepare-deploy so it ships
+  // with real markup if the host serves it for unknown paths. Rendering a
+  // bogus path selects the catch-all route (src/pages/not-found.html).
+  const notFoundDestination = path.join(outputDirectory, '404.html')
+  let notFoundHtml = await readFile(notFoundDestination, 'utf8')
+  if (!notFoundHtml.includes('<div id="root"></div>')) {
+    throw new Error('Expected an empty #root in 404.html before prerendering.')
+  }
+  const notFoundMarkup = render('/404')
+  notFoundHtml = notFoundHtml.replace('<div id="root"></div>', `<div id="root">${notFoundMarkup}</div>`)
+  await writeFile(notFoundDestination, notFoundHtml)
+  console.log(`Prerendered /404 (${Math.round(notFoundMarkup.length / 1024)} KB of markup)`)
 } finally {
   await rm(serverOutputDirectory, { recursive: true, force: true })
 }

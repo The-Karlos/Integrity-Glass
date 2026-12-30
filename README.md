@@ -5,12 +5,14 @@ A responsive website for auto glass service. Page content is editable HTML; Reac
 ## Pages
 
 - `/` — Home
-- `/services` — Repair and replacement details
-- `/pricing` — Sample estimate ranges and price factors
-- `/promise` — Service expectations and warranty questions
-- `/faq` — Common auto glass questions
-- `/contact` — Contact details and email-draft quote form
-- `/adas-calibration` — Vehicle-specific ADAS calibration information
+- `/services/` — Repair and replacement details
+- `/pricing/` — Sample estimate ranges and price factors
+- `/promise/` — Service expectations and warranty questions
+- `/faq/` — Common auto glass questions
+- `/contact/` — Contact details and email-draft quote form
+- `/adas-calibration/` — Vehicle-specific ADAS calibration information
+
+Internal links use the trailing-slash (canonical) form above: the host 301-redirects `/services` to `/services/`, so slash-less links waste a redirect hop on every crawl.
 
 ## Run locally
 
@@ -40,20 +42,22 @@ After this workflow has run successfully, configure Porkbun's Git deployment to 
 
 The workflow needs repository Actions permission to write contents so it can create/update `porkbun-deploy`. No GitHub Pages configuration is used. After Porkbun pulls the branch, verify `/`, `/services/`, and `/integrityglass-qr.png` on the custom domain.
 
+Note: Porkbun's static hosting does not serve `404.html` as the error document for unknown paths (verified Dec 2026 — unknown URLs return the host's generic openresty 404, and `/404.html` itself returns 200). The prerendered branded `404.html` in `dist/` only takes effect if the host is configured to use it; in-app navigation to an unknown route already renders the same not-found page with `noindex`.
+
 ## Edit business details
 
 - Google Tag Manager container `GTM-WKQHDL34` loads from the shared `index.html` head on every page entry. Configure and publish the Google Analytics tag in that container; because navigation uses React Router, the app pushes a `spa_page_view` dataLayer event (with `page_path` and `page_title`) on in-app route changes, excluding the initial load. Bind one GA4 page_view tag to that event or to a History Change trigger in GTM — not both, or SPA navigations will double-count. Avoid sending quote form fields or other customer information to analytics.
 - Edit each page's content directly in `src/pages/`: `home.html`, `services.html`, `pricing.html`, `promise.html`, `faq.html`, and `contact.html`. The files contain HTML fragments inserted into the shared layout; internal links use normal `<a>` elements.
 - Edit the shared navigation and footer in `src/Layout.tsx`, styling in `src/styles.css`, and route metadata in `src/pageMetadata.json`. Pages are prerendered at build time from the same fragments (`scripts/prerender.mjs` renders `src/entry-server.tsx` per route into `dist/`), then hydrated in the browser.
 - Contact details appear in the HTML pages and shared layout. Update the shared phone/email settings in `src/data.ts` and the corresponding text and links in the HTML files. Service options in `src/pages/contact.html` should be kept in sync with `src/pages/services.html`.
-- Site photography is stock imagery from Unsplash: the homepage hero and the promise/services section backgrounds are CSS backgrounds in `src/styles.css`, and the homepage specialty cards use Unsplash `<img>` tags in `src/pages/home.html`. There is no social-card image (`og:image`). Replace the stock photos with licensed business photography when available.
-- Brand assets live in `public/`: `IntegrityGlass_Header.webp` is the shared header wordmark, `IntegrityGlass_Icon_512.webp` is the browser favicon, and `IntegrityGlass_Simplified.webp` is available for future use. Preserve their transparency and aspect ratios. The footer remains text-only for contrast.
+- Site photography is stock imagery from Unsplash: the homepage hero and the promise/services section backgrounds are CSS backgrounds in `src/styles.css`, and the homepage specialty cards use Unsplash `<img>` tags in `src/pages/home.html`. The social-card image is `public/og-image.png` (763×454, converted from `IntegrityGlass_Simplified.webp`), referenced by `og:image`/`twitter:image` in `index.html` on every route. Replace the stock photos with licensed business photography when available.
+- Brand assets live in `public/`: `IntegrityGlass_Header.webp` is the shared header wordmark, `IntegrityGlass_Icon_512.webp` is the browser favicon, `favicon.ico` (16/32/48, from the icon asset) and `apple-touch-icon.png` (180×180) cover the default icon requests some clients still make, and `og-image.png` is the social-card image converted from `IntegrityGlass_Simplified.webp`. Preserve their transparency and aspect ratios. The footer remains text-only for contrast.
 - Replace the sample pricing, mobile-service availability, and warranty language with confirmed business terms before publishing. Middle Georgia is the confirmed general service area; check exact ZIP-code coverage and appointment availability with the business.
 - Confirm the AGSC safety-process statements reflect actual shop procedures and verify any technician certifications, AGSC registration, or audit status before making those claims.
 - Replace the automotive photos in `src/styles.css` with licensed business photography as desired.
 - The multi-step quote form prepares a formatted email draft in the visitor's email app; the visitor must send it. The site does not transmit or store form entries, and photos must be attached by the visitor in their email app. Connect a secure form endpoint if direct submissions or uploads are needed.
 - Add the official Google Business Profile review URL to `business.googleReviewUrl` in `src/data.ts` after the profile is created and verified. The homepage review link is hidden until then.
-- The QR image at `public/integrityglass-qr.png` points to `https://integrityglassservices.com`. Regenerate it with `npm run generate:qr`; production builds also regenerate it automatically.
+- The QR image at `public/integrityglass-qr.png` points to `https://integrityglassservices.com/`. Regenerate it with `npm run generate:qr`; production builds also regenerate it automatically.
 - Search metadata is defined per route in `src/data.ts`; `index.html` contains the default description, social tags, canonical URL, and structured business data. Search engines can rewrite snippets, and meta keywords are not a ranking guarantee.
 - `public/robots.txt` and `public/sitemap.xml` are configured for the production domain. Submit the sitemap through Google Search Console and Bing Webmaster Tools after deployment and domain verification.
 
